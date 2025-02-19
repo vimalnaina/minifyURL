@@ -7,12 +7,12 @@ import { Card } from "@/components/ui/card";
 import { Copy, Link as LinkIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import axiosInstance from "@/lib/axios_instance";
 
 interface ShortenedURL {
-  id: string;
-  originalUrl: string;
-  shortUrl: string;
-  createdAt: string;
+  _id: string;
+  short_url: string;
+  long_url: string;
 }
 
 export default function Home() {
@@ -26,30 +26,31 @@ export default function Home() {
     if (!url) return;
 
     setIsLoading(true);
-    try {
-      // TODO: Replace with actual API call
-      const mockResponse = {
-        id: Date.now().toString(),
-        originalUrl: url,
-        shortUrl: `https://short.url/${Math.random().toString(36).substr(2, 6)}`,
-        createdAt: new Date().toISOString(),
-      };
-      
-      setRecentUrls([mockResponse, ...recentUrls.slice(0, 4)]);
-      setUrl("");
-      toast({
-        title: "URL shortened successfully!",
-        description: "Your shortened URL is ready to use.",
+
+    const data = new FormData();
+    data.append("long_url", url);
+
+    axiosInstance
+      .post("/v1/shourtUrl/create_short_url", data)
+      .then((response) => {
+        const data = response.data;
+        setRecentUrls([data, ...recentUrls.slice(0, 4)]);
+        setUrl("");
+        toast({
+          title: "URL shortened successfully!",
+          description: "Your shortened URL is ready to use.",
+        });
+      })
+      .catch((error) => {
+        toast({
+          title: "Error shortening URL",
+          description: "Please try again later.",
+          variant: "destructive",
+        });
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
-    } catch (error) {
-      toast({
-        title: "Error shortening URL",
-        description: "Please try again later.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-    }
   };
 
   const copyToClipboard = (text: string) => {
@@ -95,7 +96,7 @@ export default function Home() {
               <div className="space-y-3">
                 {recentUrls.map((item) => (
                   <Card
-                    key={item.id}
+                    key={item._id}
                     className={cn(
                       "p-4 transition-all duration-300",
                       "hover:shadow-md"
@@ -104,17 +105,19 @@ export default function Home() {
                     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
                       <div className="space-y-1 flex-1 min-w-0">
                         <p className="text-sm text-muted-foreground truncate">
-                          {item.originalUrl}
+                          {item.long_url}
                         </p>
                         <div className="flex items-center gap-2">
                           <LinkIcon className="h-4 w-4 text-primary" />
-                          <p className="font-medium truncate">{item.shortUrl}</p>
+                          <p className="font-medium truncate">
+                            http://localhost:3000/{item.short_url}
+                          </p>
                         </div>
                       </div>
                       <Button
                         variant="secondary"
                         size="sm"
-                        onClick={() => copyToClipboard(item.shortUrl)}
+                        onClick={() => copyToClipboard(`http://localhost:3000/${item.short_url}`)}
                         className="shrink-0"
                       >
                         <Copy className="h-4 w-4 mr-2" />
