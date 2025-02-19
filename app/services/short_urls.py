@@ -1,10 +1,13 @@
 import re
 import string
+import uuid
 
 BASE62_ALPHABET = string.digits + string.ascii_lowercase + string.ascii_uppercase
 
-def base62_encode(num: int) -> str:
-    """Encodes an integer to a Base62 string."""
+def base62_encode(id: str) -> str:
+    """Encodes a string to a Base62 string."""
+    # Convert string to an integer representation
+    num = int.from_bytes(id.encode(), 'big')
     if num == 0:
         return BASE62_ALPHABET[0]
     
@@ -17,15 +20,16 @@ def base62_encode(num: int) -> str:
     
     return ''.join(reversed(base62_str))
 
-def base62_decode(base62_str: str) -> int:
-    """Decodes a Base62 string back to an integer."""
+def base62_decode(base62_str: str) -> str:
+    """Decodes a Base62 string back to a string."""
     base = len(BASE62_ALPHABET)
     num = 0
     
     for char in base62_str:
         num = num * base + BASE62_ALPHABET.index(char)
     
-    return num
+    # Convert integer back to string
+    return num.to_bytes((num.bit_length() + 7) // 8, 'big').decode()
 
 def check_valid_url(
     url: str
@@ -39,3 +43,6 @@ def check_valid_url(
         r'(\/[^\s]*)?$'  # Path
     )
     return bool(url_regex.match(url))
+
+def generate_unique_id() -> int:
+    return uuid.uuid4().int
