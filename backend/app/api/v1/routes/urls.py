@@ -6,13 +6,12 @@ from app.models.schemas.urls import UrlsRequest
 router = APIRouter()
 
 
-@router.get("/get_url/{query}")
+@router.get("/{query}")
 async def getUrl(
     query: str
 ):
     short_url_repo = ShortUrlsRepository()
-    data = await short_url_repo.get_url(query)
-    return {"url": data}  
+    return await short_url_repo.get_url(query)
 
 
 @router.post("/create_short_url")

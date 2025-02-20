@@ -31,7 +31,7 @@ export default function Home() {
     data.append("long_url", url);
 
     axiosInstance
-      .post("/v1/shourtUrl/create_short_url", data)
+      .post("/v1/shortUrl/create_short_url", data)
       .then((response) => {
         const data = response.data;
         setRecentUrls([data, ...recentUrls.slice(0, 4)]);
