@@ -41,7 +41,7 @@ export default function Home() {
           description: "Your shortened URL is ready to use.",
         });
       })
-      .catch((error) => {
+      .catch(() => {
         toast({
           title: "Error shortening URL",
           description: "Please try again later.",
