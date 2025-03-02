@@ -43,7 +43,7 @@ export function FloatingUrlShortener() {
     // Validate URL
     try {
       new URL(url);
-    } catch (err) {
+    } catch (_) {
       toast({
         title: "Invalid URL",
         description: "Please enter a valid URL including http:// or https://",
@@ -60,7 +60,6 @@ export function FloatingUrlShortener() {
     axiosInstance
       .post("/v1/shortUrl/create_short_url", data)
       .then((response) => {
-        const data = response.data;
         setUrl("");
         toast({
           title: "URL shortened successfully!",

@@ -16,7 +16,6 @@ interface ShortenedURL {
 
 export function UrlShortenerForm() {
   const [url, setUrl] = useState("");
-  const [shortUrl, setShortUrl] = useState("");
   const [recentUrls, setRecentUrls] = useState<ShortenedURL[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -37,7 +36,7 @@ export function UrlShortenerForm() {
     // Validate URL
     try {
       new URL(url);
-    } catch (err) {
+    } catch (_) {
       toast({
         title: "Invalid URL",
         description: "Please enter a valid URL including http:// or https://",
