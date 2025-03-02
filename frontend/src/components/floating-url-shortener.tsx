@@ -43,7 +43,7 @@ export function FloatingUrlShortener() {
     // Validate URL
     try {
       new URL(url);
-    } catch (_) {
+    } catch {
       toast({
         title: "Invalid URL",
         description: "Please enter a valid URL including http:// or https://",
