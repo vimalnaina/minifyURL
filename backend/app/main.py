@@ -15,7 +15,7 @@ def get_application() -> FastAPI:
 
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=["https://minify-khinpebqo-vimal-nainas-projects.vercel.app", "http://localhost:8000"],
+        allow_origins=["*"],
         allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],

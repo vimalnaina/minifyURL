@@ -110,14 +110,14 @@ export default function Home() {
                         <div className="flex items-center gap-2">
                           <LinkIcon className="h-4 w-4 text-primary" />
                           <p className="font-medium truncate">
-                            http://localhost:3000/{item.short_url}
+                            {process.env.NEXT_PUBLIC_DOMAIN_NAME}/{item.short_url}
                           </p>
                         </div>
                       </div>
                       <Button
                         variant="secondary"
                         size="sm"
-                        onClick={() => copyToClipboard(`${process.env.DOMAIN_NAME}/${item.short_url}`)}
+                        onClick={() => copyToClipboard(`${process.env.NEXT_PUBLIC_DOMAIN_NAME}/${item.short_url}`)}
                         className="shrink-0"
                       >
                         <Copy className="h-4 w-4 mr-2" />
