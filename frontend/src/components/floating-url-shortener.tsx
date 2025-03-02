@@ -59,7 +59,7 @@ export function FloatingUrlShortener() {
 
     axiosInstance
       .post("/v1/shortUrl/create_short_url", data)
-      .then((response) => {
+      .then(() => {
         setUrl("");
         toast({
           title: "URL shortened successfully!",
