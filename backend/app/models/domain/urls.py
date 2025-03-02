@@ -1,5 +1,6 @@
 from typing import Optional
 from beanie import Document, PydanticObjectId
+from pydantic import ConfigDict
 
 
 class Urls(Document):
@@ -9,7 +10,8 @@ class Urls(Document):
     class Settings:
         collection_name = "urls"
 
-    class Config:
-        json_encoders = {PydanticObjectId: str}
-        use_cache = True
-        orm_mode = True
+    model_config = ConfigDict(
+        json_encoders={PydanticObjectId: str},
+        use_cache=True,
+        from_attributes=True
+    )

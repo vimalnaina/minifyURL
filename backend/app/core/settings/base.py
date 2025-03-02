@@ -12,5 +12,5 @@ class BaseAppSettings(BaseSettings):
     app_env: AppEnvTypes = AppEnvTypes.prod
 
     class Config:
-        env_file = "prod.env"
+        env_file = ".env"
         extra = "allow"

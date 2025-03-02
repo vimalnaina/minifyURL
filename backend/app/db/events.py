@@ -12,6 +12,7 @@ async def connect_to_db(app: FastAPI, settings: AppSettings) -> None:
     global mongodb_client
     if not mongodb_client:
         logger.info("Connecting to MongoDB")
+        logger.info(f"database_url = {settings.database_url}")
         mongodb_client = AsyncIOMotorClient(settings.database_url)
         db = mongodb_client.get_database(settings.database_name)
         logger.info(f"MongoDB db = {db}")

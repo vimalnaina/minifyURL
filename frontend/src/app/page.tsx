@@ -117,7 +117,7 @@ export default function Home() {
                       <Button
                         variant="secondary"
                         size="sm"
-                        onClick={() => copyToClipboard(`http://localhost:3000/${item.short_url}`)}
+                        onClick={() => copyToClipboard(`${process.env.DOMAIN_NAME}/${item.short_url}`)}
                         className="shrink-0"
                       >
                         <Copy className="h-4 w-4 mr-2" />

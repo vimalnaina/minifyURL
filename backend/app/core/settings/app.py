@@ -18,7 +18,7 @@ class AppSettings(BaseAppSettings):
     logging_level: int = logging.INFO
     loggers: Tuple[str, str] = ("uvicorn.asgi", "uvicorn.access")
 
-    database_url: ClassVar[str] = os.getenv('DATABASE_URL')
+    database_url: ClassVar[str] = os.getenv('MONGO_URI')
     database_name: ClassVar[str] = os.getenv('DATABASE_NAME')
     max_connection_count: int = 10
     min_connection_count: int = 10
