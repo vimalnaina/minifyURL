@@ -13,7 +13,7 @@ interface ShortenedURL {
   _id: string;
   short_url: string;
   long_url: string;
-  copied: Boolean;
+  copied: boolean;
 }
 
 export function UrlShortenerForm() {

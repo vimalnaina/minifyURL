@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Link, Clipboard, BarChart } from "lucide-react";
+import { Link, Clipboard } from "lucide-react";
 
 const steps = [
   {
