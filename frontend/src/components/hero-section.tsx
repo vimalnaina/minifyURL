@@ -80,7 +80,7 @@ export function HeroSection() {
           </motion.div>
         </div>
         
-        <motion.div
+        {/* <motion.div
           className="flex flex-wrap justify-center gap-8 text-center mt-16"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -98,7 +98,7 @@ export function HeroSection() {
             <span className="text-3xl font-bold text-primary mb-2">99.9%</span>
             <span className="text-muted-foreground">Uptime</span>
           </div>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

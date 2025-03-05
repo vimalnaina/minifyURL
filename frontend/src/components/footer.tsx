@@ -16,7 +16,7 @@ export function Footer() {
             </p>
           </div>
           
-          <div>
+          {/* <div>
             <h3 className="font-semibold text-lg mb-4">Product</h3>
             <ul className="space-y-2">
               <li><Link href="#features" className="text-muted-foreground hover:text-foreground transition-colors">Features</Link></li>
@@ -44,7 +44,7 @@ export function Footer() {
               <li><Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-foreground transition-colors">Terms of Service</Link></li>
             </ul>
-          </div>
+          </div> */}
         </div>
         
         <div className="border-t mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">

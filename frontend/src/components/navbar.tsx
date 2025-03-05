@@ -41,15 +41,15 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <Link href="#features" className="text-foreground/80 hover:text-primary transition-colors">
+            {/* <Link href="#features" className="text-foreground/80 hover:text-primary transition-colors">
               Features
-            </Link>
+            </Link> */}
             <Link href="#how-it-works" className="text-foreground/80 hover:text-primary transition-colors">
               How It Works
             </Link>
-            <Link href="#pricing" className="text-foreground/80 hover:text-primary transition-colors">
+            {/* <Link href="#pricing" className="text-foreground/80 hover:text-primary transition-colors">
               Pricing
-            </Link>
+            </Link> */}
             <Link href="#faq" className="text-foreground/80 hover:text-primary transition-colors">
               FAQ
             </Link>

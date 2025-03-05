@@ -7,11 +7,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import axiosInstance from "@/lib/axios_instance";
+import useLocalStorage from "@/hooks/useLocalStorage";
+
+interface ShortenedURL {
+  _id: string;
+  short_url: string;
+  long_url: string;
+}
 
 export function FloatingUrlShortener() {
   const [isVisible, setIsVisible] = useState(false);
   const [url, setUrl] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [listValue, setListValue] = useLocalStorage<ShortenedURL[]>("recentUrls", []);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -52,6 +60,15 @@ export function FloatingUrlShortener() {
       return;
     }
 
+    if(listValue.length > 5) {
+      toast({
+        title: "Url limit exceeded",
+        description: "Please sign up/login to generate unlimited short urls.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsLoading(true);
     
     const data = new FormData();
@@ -59,8 +76,10 @@ export function FloatingUrlShortener() {
 
     axiosInstance
       .post("/v1/shortUrl/create_short_url", data)
-      .then(() => {
+      .then((response) => {
         setUrl("");
+        const data = response.data;
+        setListValue([...listValue, data])
         toast({
           title: "URL shortened successfully!",
           description: "Your shortened URL is ready to use.",

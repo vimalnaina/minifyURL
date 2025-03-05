@@ -14,11 +14,11 @@ const steps = [
     title: "Get Your Short Link",
     description: "Click the 'Shorten URL' button and instantly receive your shortened link."
   },
-  {
-    icon: <BarChart className="h-12 w-12" />,
-    title: "Track & Analyze",
-    description: "Monitor your link's performance with detailed analytics and insights."
-  }
+  // {
+  //   icon: <BarChart className="h-12 w-12" />,
+  //   title: "Track & Analyze",
+  //   description: "Monitor your link's performance with detailed analytics and insights."
+  // }
 ];
 
 export function HowItWorks() {

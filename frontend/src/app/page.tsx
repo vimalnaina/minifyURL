@@ -13,11 +13,11 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <HeroSection />
-      <FeaturesSection />
+      {/* <FeaturesSection /> */}
       <HowItWorks />
-      <PricingSection />
+      {/* <PricingSection /> */}
       <FaqSection />
-      <CtaSection />
+      {/* <CtaSection /> */}
       <Footer />
       <FloatingUrlShortener />
     </main>

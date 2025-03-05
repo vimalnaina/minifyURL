@@ -11,28 +11,28 @@ import {
 const faqs = [
   {
     question: "How long do shortened links last?",
-    answer: "Our shortened links never expire on paid plans. On the free plan, links remain active for 30 days after creation."
+    answer: "Our shortened links never expire."
   },
-  {
-    question: "Can I customize my shortened URLs?",
-    answer: "Yes! Pro and Enterprise plans allow you to create custom branded links using your own domain name, as well as custom back-halves for your links."
-  },
-  {
-    question: "Is there an API available?",
-    answer: "Yes, we offer a comprehensive API for Enterprise customers that allows you to integrate our URL shortening service directly into your applications."
-  },
-  {
-    question: "Are the shortened links secure?",
-    answer: "Absolutely. All shortened links are served over HTTPS, and we scan all destination URLs for malware and phishing attempts to protect your users."
-  },
-  {
-    question: "What analytics do you provide?",
-    answer: "Our analytics include click counts, geographic data, referrer information, device types, and time-based analytics. Pro and Enterprise plans offer more detailed insights."
-  },
-  {
-    question: "Can I transfer my account to someone else?",
-    answer: "Enterprise accounts can transfer ownership and manage team permissions. Please contact our support team for assistance with account transfers."
-  }
+  // {
+  //   question: "Can I customize my shortened URLs?",
+  //   answer: "Yes! Pro and Enterprise plans allow you to create custom branded links using your own domain name, as well as custom back-halves for your links."
+  // },
+  // {
+  //   question: "Is there an API available?",
+  //   answer: "Yes, we offer a comprehensive API for Enterprise customers that allows you to integrate our URL shortening service directly into your applications."
+  // },
+  // {
+  //   question: "Are the shortened links secure?",
+  //   answer: "Absolutely. All shortened links are served over HTTPS, and we scan all destination URLs for malware and phishing attempts to protect your users."
+  // },
+  // {
+  //   question: "What analytics do you provide?",
+  //   answer: "Our analytics include click counts, geographic data, referrer information, device types, and time-based analytics. Pro and Enterprise plans offer more detailed insights."
+  // },
+  // {
+  //   question: "Can I transfer my account to someone else?",
+  //   answer: "Enterprise accounts can transfer ownership and manage team permissions. Please contact our support team for assistance with account transfers."
+  // }
 ];
 
 export function FaqSection() {
