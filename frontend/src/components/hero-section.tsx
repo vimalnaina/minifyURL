@@ -1,104 +1,47 @@
-"use client";
+import { Check } from "lucide-react";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { AnalyticsPreview } from "@/components/analytics-preview";
 import { UrlShortenerForm } from "@/components/url-shortener-form";
 
 export function HeroSection({ isSignedIn = false }: { isSignedIn?: boolean }) {
-  // Use state to store the background elements
-  const [backgroundElements, setBackgroundElements] = useState<Array<{width: number, height: number, left: number, top: number}>>([]);
-  
-  // Generate background elements only on the client side
-  useEffect(() => {
-    const elements = Array.from({ length: 5 }, () => ({
-      width: Math.random() * 300 + 100,
-      height: Math.random() * 300 + 100,
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-    }));
-    setBackgroundElements(elements);
-  }, []);
-
   return (
-    <section className="relative pt-32 pb-20 overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background to-background/50 pointer-events-none" />
-      
-      {/* Animated background elements - only rendered client-side */}
-      <div className="absolute inset-0 overflow-hidden">
-        {backgroundElements.map((element, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full bg-primary/5 dark:bg-primary/10"
-            style={{
-              width: `${element.width}px`,
-              height: `${element.height}px`,
-              left: `${element.left}%`,
-              top: `${element.top}%`,
-            }}
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ 
-              scale: [0, 1.2, 1],
-              opacity: [0, 0.3, 0.2],
-            }}
-            transition={{ 
-              duration: 10,
-              repeat: Infinity,
-              repeatType: "reverse",
-              delay: i * 2,
-            }}
-          />
-        ))}
-      </div>
+    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
+      {/* backdrop: faint grid and a soft brand-colored glow */}
+      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
+      <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/70"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            Shorten Your URLs, Expand Your Reach
-          </motion.h1>
-          
-          <motion.p
-            className="text-xl text-muted-foreground mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            Transform long, unwieldy links into clean, memorable URLs that drive more clicks and improve user experience.
-          </motion.p>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            Free link shortener with built-in analytics
+          </span>
+
+          <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
+            Short links.{" "}
+            <span className="whitespace-nowrap bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent">Clear insights.</span>
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
+            Paste a long URL and get a clean short link in a second. Sign in to see who clicks, from where and on which device.
+          </p>
+
+          <div className="mt-10 text-left">
             <UrlShortenerForm isSignedIn={isSignedIn} />
-          </motion.div>
+          </div>
+
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            {["No sign-up required", "Free forever", "Privacy-friendly analytics"].map((t) => (
+              <li key={t} className="inline-flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-primary" /> {t}
+              </li>
+            ))}
+          </ul>
         </div>
-        
-        {/* <motion.div
-          className="flex flex-wrap justify-center gap-8 text-center mt-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-        >
-          <div className="flex flex-col items-center">
-            <span className="text-3xl font-bold text-primary mb-2">10M+</span>
-            <span className="text-muted-foreground">Links Shortened</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <span className="text-3xl font-bold text-primary mb-2">5K+</span>
-            <span className="text-muted-foreground">Active Users</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <span className="text-3xl font-bold text-primary mb-2">99.9%</span>
-            <span className="text-muted-foreground">Uptime</span>
-          </div>
-        </motion.div> */}
+
+        <div className="mx-auto mt-20 max-w-4xl">
+          <AnalyticsPreview />
+        </div>
       </div>
     </section>
   );

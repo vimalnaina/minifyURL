@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link as LinkIcon, X } from "lucide-react";
+import { X } from "lucide-react";
 
+import { LogoMark } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useShorten } from "@/hooks/use-shorten";
@@ -35,11 +36,11 @@ export function FloatingUrlShortener() {
           exit={{ opacity: 0, y: 50, scale: 0.9 }}
           transition={{ duration: 0.3 }}
         >
-          <div className="bg-card shadow-lg rounded-lg border p-4 w-80">
+          <div className="w-80 rounded-2xl border bg-card/95 p-4 shadow-xl shadow-primary/10 backdrop-blur">
             <div className="flex justify-between items-center mb-3">
               <div className="flex items-center space-x-2">
-                <LinkIcon className="h-4 w-4 text-primary" />
-                <span className="font-medium">Quick Shortener</span>
+                <LogoMark className="h-5 w-5" />
+                <span className="text-sm font-medium">Quick shorten</span>
               </div>
               <Button
                 variant="ghost"

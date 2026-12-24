@@ -1,134 +1,99 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Link as LinkIcon, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+
+import { ThemeToggle } from "@/components/general/theme-toggle";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "./general/theme-toggle";
-import { UserMenu, type SessionUser } from "./user-menu";
+import { UserMenu, type SessionUser } from "@/components/user-menu";
+import { cn } from "@/lib/utils";
+
+const NAV = [
+  { href: "#features", label: "Features" },
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#faq", label: "FAQ" },
+];
 
 export function Navbar({ user }: { user?: SessionUser | null }) {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <motion.header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-md shadow-sm"
-          : "bg-transparent"
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
+        scrolled || open ? "border-b bg-background/80 backdrop-blur-md" : "border-b border-transparent"
+      )}
     >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2">
-            <LinkIcon className="h-6 w-6 text-primary" />
-            <span className="font-bold text-xl">MinifyURL</span>
-          </Link>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Logo />
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {/* <Link href="#features" className="text-foreground/80 hover:text-primary transition-colors">
-              Features
-            </Link> */}
-            <Link href="#how-it-works" className="text-foreground/80 hover:text-primary transition-colors">
-              How It Works
-            </Link>
-            {/* <Link href="#pricing" className="text-foreground/80 hover:text-primary transition-colors">
-              Pricing
-            </Link> */}
-            <Link href="#faq" className="text-foreground/80 hover:text-primary transition-colors">
-              FAQ
-            </Link>
-          </nav>
+        <nav className="hidden items-center gap-8 md:flex">
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
-          <div className="hidden md:flex items-center space-x-4">
-            <ThemeToggle />
-            {user ? (
-              <>
-                <Button asChild variant="outline">
-                  <Link href="/dashboard">Dashboard</Link>
-                </Button>
-                <UserMenu user={user} />
-              </>
-            ) : (
-              <Button asChild>
+        <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
+          {user ? (
+            <>
+              <Button asChild variant="ghost" size="sm">
+                <Link href="/dashboard">Dashboard</Link>
+              </Button>
+              <UserMenu user={user} />
+            </>
+          ) : (
+            <>
+              <Button asChild variant="ghost" size="sm">
                 <Link href="/login">Sign in</Link>
               </Button>
-            )}
-          </div>
+              <Button asChild size="sm">
+                <Link href="/login">Get started</Link>
+              </Button>
+            </>
+          )}
+        </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center space-x-4 md:hidden">
-            <ThemeToggle />
-            {user && <UserMenu user={user} />}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle Menu"
-            >
-              {isMobileMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </Button>
-          </div>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          {user && <UserMenu user={user} />}
+          <Button variant="ghost" size="icon" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <motion.div
-          className="md:hidden bg-background border-t"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
-            <Link
-              href="#how-it-works"
-              className="py-2 text-foreground/80 hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              How It Works
-            </Link>
-            <Link
-              href="#faq"
-              className="py-2 text-foreground/80 hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              FAQ
-            </Link>
-            <div className="flex flex-col space-y-2 pt-2 border-t">
-              {user ? (
-                <Button asChild variant="outline" className="w-full">
-                  <Link href="/dashboard">Dashboard</Link>
-                </Button>
-              ) : (
-                <Button asChild className="w-full">
-                  <Link href="/login">Sign in</Link>
-                </Button>
-              )}
-            </div>
-          </div>
-        </motion.div>
+      {open && (
+        <div className="border-t bg-background md:hidden">
+          <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3">
+            {NAV.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
+            <Button asChild className="mt-2">
+              <Link href={user ? "/dashboard" : "/login"}>{user ? "Dashboard" : "Get started"}</Link>
+            </Button>
+          </nav>
+        </div>
       )}
-    </motion.header>
+    </header>
   );
 }

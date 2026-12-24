@@ -1,93 +1,45 @@
-"use client";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-import { motion } from "framer-motion";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-
-const faqs = [
+const FAQS = [
   {
-    question: "How long do shortened links last?",
-    answer: "Our shortened links never expire. You can disable or delete your own links from the dashboard at any time."
+    q: "How long do short links last?",
+    a: "They never expire. You can disable or delete your own links from the dashboard at any time.",
   },
   {
-    question: "What analytics do you provide?",
-    answer: "Signed-in users get total and unique clicks per day, top countries and cities, referrers, devices, browsers and operating systems. Link-preview bots (Slack, WhatsApp, X…) are counted separately so they don't inflate your numbers."
+    q: "What analytics do I get?",
+    a: "Total and unique clicks per day, top countries and cities, referrers, devices, browsers and operating systems, plus a feed of recent clicks. Link-preview bots are counted separately so they don't inflate your numbers.",
   },
   {
-    question: "Do you store visitors' IP addresses?",
-    answer: "No. IPs are used only to compute a daily, salted hash for unique-visitor counts and for rate limiting; the raw address is never stored. Raw click events are deleted automatically after 90 days."
+    q: "Do you store visitors' IP addresses?",
+    a: "No. An IP address is only used to compute a daily, salted hash for counting unique visitors, and for rate limiting. The raw address is never stored, and raw click events are deleted after 90 days.",
   },
   {
-    question: "Is there a limit?",
-    answer: "Anonymous visitors can create 10 links per day. Signed-in users can create up to 200 per day and choose custom aliases."
+    q: "Is there a limit?",
+    a: "Signed-out visitors can create 10 links per day. Signed-in users can create up to 200 per day and choose custom aliases.",
   },
-  // {
-  //   question: "Can I customize my shortened URLs?",
-  //   answer: "Yes! Pro and Enterprise plans allow you to create custom branded links using your own domain name, as well as custom back-halves for your links."
-  // },
-  // {
-  //   question: "Is there an API available?",
-  //   answer: "Yes, we offer a comprehensive API for Enterprise customers that allows you to integrate our URL shortening service directly into your applications."
-  // },
-  // {
-  //   question: "Are the shortened links secure?",
-  //   answer: "Absolutely. All shortened links are served over HTTPS, and we scan all destination URLs for malware and phishing attempts to protect your users."
-  // },
-  // {
-  //   question: "What analytics do you provide?",
-  //   answer: "Our analytics include click counts, geographic data, referrer information, device types, and time-based analytics. Pro and Enterprise plans offer more detailed insights."
-  // },
-  // {
-  //   question: "Can I transfer my account to someone else?",
-  //   answer: "Enterprise accounts can transfer ownership and manage team permissions. Please contact our support team for assistance with account transfers."
-  // }
+  {
+    q: "Do I need an account?",
+    a: "No account is needed to shorten a link. Signing in with GitHub or Google adds analytics, custom aliases and a dashboard to manage your links.",
+  },
 ];
 
 export function FaqSection() {
   return (
-    <section id="faq" className="py-20">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.h2 
-            className="text-3xl md:text-4xl font-bold mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            Frequently Asked Questions
-          </motion.h2>
-          <motion.p 
-            className="text-xl text-muted-foreground"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            Find answers to common questions about our service
-          </motion.p>
+    <section id="faq" className="scroll-mt-20 py-24">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div>
+          <p className="text-sm font-medium text-primary">FAQ</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Questions & answers</h2>
+          <p className="mt-4 text-muted-foreground">Everything you might want to know before sharing your first link.</p>
         </div>
-
-        <motion.div 
-          className="max-w-3xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`}>
-                <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
-                <AccordionContent>{faq.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </motion.div>
+        <Accordion type="single" collapsible className="w-full">
+          {FAQS.map((f, i) => (
+            <AccordionItem key={f.q} value={`item-${i}`}>
+              <AccordionTrigger className="text-base hover:no-underline">{f.q}</AccordionTrigger>
+              <AccordionContent className="leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </div>
     </section>
   );
