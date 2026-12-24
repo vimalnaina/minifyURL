@@ -60,7 +60,7 @@ export function Navbar({ user }: { user?: SessionUser | null }) {
                 <Link href="/login">Sign in</Link>
               </Button>
               <Button asChild size="sm">
-                <Link href="/login">Get started</Link>
+                <Link href="/signup">Sign up</Link>
               </Button>
             </>
           )}
@@ -89,7 +89,7 @@ export function Navbar({ user }: { user?: SessionUser | null }) {
               </a>
             ))}
             <Button asChild className="mt-2">
-              <Link href={user ? "/dashboard" : "/login"}>{user ? "Dashboard" : "Get started"}</Link>
+              <Link href={user ? "/dashboard" : "/signup"}>{user ? "Dashboard" : "Sign up"}</Link>
             </Button>
           </nav>
         </div>

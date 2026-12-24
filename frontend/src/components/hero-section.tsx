@@ -5,21 +5,12 @@ import { UrlShortenerForm } from "@/components/url-shortener-form";
 
 export function HeroSection({ isSignedIn = false }: { isSignedIn?: boolean }) {
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
-      {/* backdrop: faint grid and a soft brand-colored glow */}
-      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
-      <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-
+    <section id="top" className="pt-32 sm:pt-40">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Free link shortener with built-in analytics
-          </span>
-
-          <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">
             Short links.{" "}
-            <span className="whitespace-nowrap bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent">Clear insights.</span>
+            <span className="whitespace-nowrap text-muted-foreground">Clear insights.</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
@@ -38,8 +29,11 @@ export function HeroSection({ isSignedIn = false }: { isSignedIn?: boolean }) {
             ))}
           </ul>
         </div>
+      </div>
 
-        <div className="mx-auto mt-20 max-w-4xl">
+      {/* The product preview sits on a flat, tinted band rather than a glow. */}
+      <div className="mt-20 border-y bg-muted/50 py-12 sm:py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <AnalyticsPreview />
         </div>
       </div>

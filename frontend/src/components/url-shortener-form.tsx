@@ -25,7 +25,7 @@ export function UrlShortenerForm({ isSignedIn = false }: { isSignedIn?: boolean 
     <div className="mx-auto w-full max-w-2xl">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-2 rounded-2xl border bg-card p-2 shadow-lg shadow-primary/5 transition-shadow focus-within:ring-2 focus-within:ring-primary/30 sm:flex-row sm:items-center"
+        className="flex flex-col gap-2 rounded-2xl border bg-card p-2 shadow-sm transition-shadow focus-within:ring-2 focus-within:ring-primary/30 sm:flex-row sm:items-center"
       >
         <div className="flex flex-1 items-center gap-3 px-3">
           <LinkIcon className="h-5 w-5 shrink-0 text-muted-foreground" />

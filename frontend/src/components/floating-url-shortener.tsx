@@ -36,7 +36,7 @@ export function FloatingUrlShortener() {
           exit={{ opacity: 0, y: 50, scale: 0.9 }}
           transition={{ duration: 0.3 }}
         >
-          <div className="w-80 rounded-2xl border bg-card/95 p-4 shadow-xl shadow-primary/10 backdrop-blur">
+          <div className="w-80 rounded-2xl border bg-card/95 p-4 shadow-lg backdrop-blur">
             <div className="flex justify-between items-center mb-3">
               <div className="flex items-center space-x-2">
                 <LogoMark className="h-5 w-5" />

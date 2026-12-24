@@ -37,9 +37,35 @@ export const syncUser = (body: {
   provider: string;
   provider_account_id: string;
   email?: string | null;
+  email_verified?: boolean;
   name?: string | null;
   image?: string | null;
 }) => backend<User>("/v1/auth/sync", SERVICE, { method: "POST", body });
+
+// Email/password. The backend returns one-time tokens; we email them (see lib/mail.ts).
+export interface MailToken {
+  token: string | null;
+  email: string | null;
+  name: string | null;
+}
+
+export const registerWithPassword = (body: { email: string; password: string; name?: string }) =>
+  backend<MailToken>("/v1/auth/register", SERVICE, { method: "POST", body });
+
+export const verifyEmail = (token: string) =>
+  backend<MailToken>("/v1/auth/verify-email", SERVICE, { method: "POST", body: { token } });
+
+export const resendVerification = (email: string) =>
+  backend<MailToken>("/v1/auth/resend-verification", SERVICE, { method: "POST", body: { email } });
+
+export const loginWithPassword = (body: { email: string; password: string; ip?: string | null }) =>
+  backend<User>("/v1/auth/login", SERVICE, { method: "POST", body });
+
+export const requestPasswordReset = (email: string) =>
+  backend<MailToken>("/v1/auth/password-reset/request", SERVICE, { method: "POST", body: { email } });
+
+export const confirmPasswordReset = (token: string, password: string) =>
+  backend<MailToken>("/v1/auth/password-reset/confirm", SERVICE, { method: "POST", body: { token, password } });
 
 // ------------------------------------------------------------- user calls
 export const getMe = (userId: string) => backend<User>("/v1/me", asUser(userId), { timeoutMs: 3000 });

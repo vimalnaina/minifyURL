@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { signInAction } from "@/app/actions";
-import { auth, enabledProviders } from "@/auth";
-import { Logo } from "@/components/logo";
-import { Button } from "@/components/ui/button";
+import { auth, googleEnabled } from "@/auth";
+import { AuthCard, Divider, Notice } from "@/components/auth/auth-card";
+import { GoogleButton } from "@/components/auth/google-button";
+import { LoginForm } from "@/components/auth/login-form";
 import { safeCallbackPath } from "@/lib/short-url";
 
 export const metadata: Metadata = { title: "Sign in · MinifyURL" };
@@ -15,48 +16,43 @@ const ERRORS: Record<string, string> = {
   Configuration: "Sign-in is temporarily unavailable. Please try again later.",
 };
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ callbackUrl?: string; error?: string }>;
-}) {
+type Search = { callbackUrl?: string; error?: string; verified?: string; reset?: string; email?: string };
+
+export default async function LoginPage({ searchParams }: { searchParams: Promise<Search> }) {
   const params = await searchParams;
   const callbackUrl = safeCallbackPath(params.callbackUrl);
-  const error = params.error;
-  const session = await auth();
-  if (session?.user) redirect(callbackUrl);
+  if ((await auth())?.user) redirect(callbackUrl);
+
+  // A failed credentials attempt shows its error inside the form; these come from redirects.
+  const error = params.error && params.error !== "CredentialsSignin" ? ERRORS[params.error] ?? "Sign-in failed. Please try again." : null;
 
   return (
-    <main className="relative min-h-screen flex items-center justify-center px-4">
-      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
-      <div className="w-full max-w-sm space-y-6 rounded-2xl border bg-card p-8 shadow-xl shadow-primary/5">
-        <div className="text-center space-y-2">
-          <Logo className="justify-center" />
-          <h1 className="text-lg font-semibold">Sign in to track your links</h1>
-          <p className="text-sm text-muted-foreground">See clicks, countries, referrers and devices for every link you create.</p>
-        </div>
-
-        {error && (
-          <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
-            {ERRORS[error] ?? "Sign-in failed. Please try again."}
-          </p>
-        )}
-
-        <div className="space-y-2">
-          {enabledProviders.length === 0 && (
-            <p className="text-sm text-muted-foreground text-center">
-              No sign-in providers are configured. Set AUTH_GITHUB_ID/SECRET or AUTH_GOOGLE_ID/SECRET.
-            </p>
-          )}
-          {enabledProviders.map((p) => (
-            <form key={p.id} action={signInAction.bind(null, p.id, callbackUrl)}>
-              <Button type="submit" variant="outline" className="w-full h-11">
-                Continue with {p.name}
-              </Button>
-            </form>
-          ))}
-        </div>
+    <AuthCard
+      title="Welcome back"
+      subtitle="Sign in to track your links."
+      footer={
+        <>
+          Don&apos;t have an account?{" "}
+          <Link href={`/signup${params.callbackUrl ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`} className="font-medium text-foreground hover:underline">
+            Sign up
+          </Link>
+        </>
+      }
+    >
+      <div className="space-y-4">
+        {error && <Notice tone="error">{error}</Notice>}
+        {params.verified && <Notice tone="success">Email verified. You can sign in now.</Notice>}
+        {params.reset && <Notice tone="success">Password updated. Sign in with your new password.</Notice>}
       </div>
-    </main>
+      {googleEnabled && (
+        <>
+          <div className="mt-4">
+            <GoogleButton callbackUrl={callbackUrl} />
+          </div>
+          <Divider />
+        </>
+      )}
+      <LoginForm callbackUrl={callbackUrl} defaultEmail={params.email ?? ""} />
+    </AuthCard>
   );
 }

@@ -84,6 +84,22 @@ NextAuth uses **JWT sessions with no database adapter**: the backend stores the 
 
 Middleware guards `/dashboard` and `/admin` as a first, cheap check. Pages check again (`requireAdmin()`), and the backend checks a third time. Middleware alone is never the security boundary, as CVE-2025-29927 showed.
 
+### 2.1b Email/password sign-in
+Google sign-in sits alongside email/password. The password-specific decisions:
+
+| Concern | Decision |
+|---|---|
+| Hashing | `scrypt` (N=2¹⁵, r=8, p=3, ~32 MiB per hash) from Python's standard library, so there is no native wheel to build for Lambda. A slow hash is right for passwords and wrong for short codes. Parameters are stored with each hash so they can be raised later. |
+| Timing | An unknown email still runs one dummy hash, so response time does not reveal which emails are registered. |
+| Tokens | Verification and reset tokens are 32 random bytes. Only their SHA-256 is stored, so a table leak cannot use outstanding links. They are single-use (conditional delete) and expire after 24 h (verify) or 1 h (reset), checked in code because DynamoDB TTL deletes late. |
+| Enumeration | "Forgot password" and "resend verification" always show the same message. Sign-up does say "email already registered"; most products accept that trade for usability. |
+| Brute force | Login attempts are limited per email (10 per 15 min) and per IP (50 per 15 min), with the same atomic DynamoDB counter used for link creation. |
+| Unverified accounts | They cannot sign in. Re-registering an unverified email replaces the password, because nobody has proven they own it. |
+| Linking Google ↔ password | An `EMAIL#<email>` item maps each email to one user. Google links to an existing account only if Google reports the email as verified. When it links, it **deletes any unverified password**, which defeats *account pre-hijacking* (an attacker registers your email first and waits for you to use Google). A Google-only user can add a password through "Forgot password". |
+| Reset poisoning | Email links are built from `APP_URL`, never the request's `Host` header, which an attacker could forge so that your reset token goes to their site. |
+| Email sending | The backend returns a token; the Next.js server builds the link and sends it with MailCraft. The email API key lives only on Vercel, and changing a template needs no Lambda redeploy. |
+| Link scanners | Reset tokens are consumed when the form is submitted, not when the page loads, because some corporate email scanners open every link and would otherwise burn the token. |
+
 ### 2.2 Data: DynamoDB, single table
 The access patterns are a small, fixed set of key lookups, which fits a key-value store, and DynamoDB on-demand costs nothing when idle. The full key layout is in `backend/app/db/dynamo.py`:
 

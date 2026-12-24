@@ -1,29 +1,27 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import type { Account } from "next-auth";
-import GitHub from "next-auth/providers/github";
+import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 
-import { getMe, syncUser } from "@/lib/api";
+import { getMe, loginWithPassword, syncUser } from "@/lib/api";
 import { BackendError } from "@/lib/backend";
+import { clientIp } from "@/lib/request";
 import type { Role, User } from "@/lib/types";
 
 /** Our claims inside NextAuth's encrypted session JWT. */
 type AppToken = { uid?: string; role?: Role; syncedAt?: number };
 
 /**
- * NextAuth (Auth.js v5) with OAuth providers and *JWT sessions*: no database
- * adapter. Users are stored by our own backend instead. On sign-in we upsert
- * the user there (POST /v1/auth/sync) and copy their id and role into the
- * encrypted session cookie.
+ * NextAuth (Auth.js v5) with Google OAuth plus email/password, and *JWT
+ * sessions*: no database adapter. Users and password hashes are stored by our
+ * own backend. On sign-in we put the user's id and role into the encrypted
+ * session cookie.
  *
- * Providers are enabled only when their env vars are set:
- *   AUTH_GITHUB_ID / AUTH_GITHUB_SECRET, AUTH_GOOGLE_ID / AUTH_GOOGLE_SECRET
+ * Google is enabled when AUTH_GOOGLE_ID / AUTH_GOOGLE_SECRET are set.
+ * Email/password is always on.
  */
 
-export const enabledProviders = [
-  ...(process.env.AUTH_GITHUB_ID && process.env.AUTH_GITHUB_SECRET ? [{ id: "github", name: "GitHub" }] : []),
-  ...(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET ? [{ id: "google", name: "Google" }] : []),
-];
+export const googleEnabled = Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
 
 /** Re-check role and ban status with the backend at most this often. */
 const ROLE_REFRESH_MS = 5 * 60 * 1000;
@@ -31,21 +29,60 @@ const ROLE_REFRESH_MS = 5 * 60 * 1000;
 /** The same `account` object is passed to signIn() and then jwt() within one request. */
 const syncedByAccount = new WeakMap<Account, User>();
 
+// The `code` of these errors reaches the sign-in form, which shows a specific message.
+class EmailUnverified extends CredentialsSignin {
+  code = "email_unverified";
+}
+class AccountSuspended extends CredentialsSignin {
+  code = "suspended";
+}
+class RateLimited extends CredentialsSignin {
+  code = "rate_limited";
+}
+
+const credentials = Credentials({
+  credentials: { email: { type: "email" }, password: { type: "password" } },
+  async authorize(input, request) {
+    const email = typeof input?.email === "string" ? input.email : "";
+    const password = typeof input?.password === "string" ? input.password : "";
+    if (!email || !password) return null;
+    try {
+      const user = await loginWithPassword({ email, password, ip: clientIp(request.headers) });
+      return { id: user.id, email: user.email, name: user.name, image: user.image, role: user.role } as never;
+    } catch (err) {
+      if (err instanceof BackendError) {
+        if (err.code === "email_unverified") throw new EmailUnverified();
+        if (err.code === "account_suspended") throw new AccountSuspended();
+        if (err.status === 429) throw new RateLimited();
+        if (err.status === 401) return null; // wrong email or password
+      }
+      throw err;
+    }
+  },
+});
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  providers: [
-    ...(enabledProviders.some((p) => p.id === "github") ? [GitHub] : []),
-    ...(enabledProviders.some((p) => p.id === "google") ? [Google] : []),
-  ],
+  providers: [...(googleEnabled ? [Google] : []), credentials],
   session: { strategy: "jwt", maxAge: 30 * 24 * 60 * 60 },
   pages: { signIn: "/login", error: "/login" },
   trustHost: true,
+  logger: {
+    // A failed password attempt is routine, not a server error.
+    error(error) {
+      if ((error as { type?: string }).type === "CredentialsSignin") return;
+      console.error(error);
+    },
+  },
   callbacks: {
     async signIn({ user, account, profile }) {
       if (!account) return false;
+      if (account.provider === "credentials") return true; // authorize() already checked everything
       const synced = await syncUser({
         provider: account.provider,
         provider_account_id: account.providerAccountId,
         email: user.email ?? (profile?.email as string | undefined) ?? null,
+        // Only a provider-verified email may link to an existing account with the same address.
+        email_verified: profile?.email_verified === true,
         name: user.name ?? null,
         image: user.image ?? null,
       });
@@ -56,6 +93,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
     async jwt({ token: rawToken, account, user }) {
       const token = rawToken as typeof rawToken & AppToken;
+      if (account?.provider === "credentials" && user) {
+        const u = user as typeof user & { role?: Role };
+        token.uid = u.id;
+        token.role = u.role ?? "user";
+        token.syncedAt = Date.now();
+        return token;
+      }
       if (account) {
         const synced =
           syncedByAccount.get(account) ??
