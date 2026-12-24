@@ -32,6 +32,7 @@ RESERVED = {
     "admin", "api", "app", "auth", "dashboard", "login", "logout", "signin", "signout",
     "signup", "register", "settings", "unavailable", "static", "_next", "favicon.ico",
     "robots.txt", "sitemap.xml", "health", "about", "help", "terms", "privacy",
+    "verify-email", "forgot-password", "reset-password", "icon.svg", "apple-icon",
 }
 
 

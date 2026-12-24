@@ -90,6 +90,8 @@ class UserSync(BaseModel):
     provider: str = Field(max_length=32)
     provider_account_id: str = Field(max_length=128)
     email: Optional[str] = Field(default=None, max_length=320)
+    # Whether the OAuth provider verified the email. Only verified emails link to existing accounts.
+    email_verified: bool = False
     name: Optional[str] = Field(default=None, max_length=120)
     image: Optional[str] = Field(default=None, max_length=1024)
 
@@ -103,6 +105,41 @@ class UserOut(BaseModel):
     status: Literal["active", "banned"] = "active"
     created_at: str
     last_login_at: Optional[str] = None
+
+
+class RegisterIn(BaseModel):
+    email: str = Field(max_length=320)
+    password: str = Field(max_length=256)
+    name: Optional[str] = Field(default=None, max_length=120)
+
+
+class LoginIn(BaseModel):
+    email: str = Field(max_length=320)
+    password: str = Field(max_length=256)
+    ip: Optional[str] = Field(default=None, max_length=64)
+
+
+class EmailIn(BaseModel):
+    email: str = Field(max_length=320)
+
+
+class TokenIn(BaseModel):
+    token: str = Field(max_length=128)
+
+
+class ResetConfirmIn(BaseModel):
+    token: str = Field(max_length=128)
+    password: str = Field(max_length=256)
+
+
+class MailTokenOut(BaseModel):
+    """A one-time token for the Next.js server to put in an email link. `token` is
+    null when there is nothing to send. The response looks the same either way, so
+    callers cannot use it to discover which emails are registered."""
+
+    token: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
 
 
 class UserList(BaseModel):

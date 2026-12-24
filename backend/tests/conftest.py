@@ -61,7 +61,7 @@ def sign_in(client, email: str, account_id: str) -> dict:
     """Simulate the NextAuth sign-in sync and return headers for that user."""
     r = client.post(
         "/v1/auth/sync",
-        json={"provider": "github", "provider_account_id": account_id, "email": email, "name": email.split("@")[0]},
+        json={"provider": "google", "provider_account_id": account_id, "email": email, "email_verified": True, "name": email.split("@")[0]},
         headers=SERVICE,
     )
     assert r.status_code == 200, r.text

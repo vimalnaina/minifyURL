@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: "Do I need an account?",
-    a: "No account is needed to shorten a link. Signing in with GitHub or Google adds analytics, custom aliases and a dashboard to manage your links.",
+    a: "No account is needed to shorten a link. Creating a free account (Google or email and password) adds analytics, custom aliases and a dashboard to manage your links.",
   },
 ];
 
