@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Link, Clipboard } from "lucide-react";
+import { Link, Clipboard, BarChart } from "lucide-react";
 
 const steps = [
   {
@@ -14,11 +14,11 @@ const steps = [
     title: "Get Your Short Link",
     description: "Click the 'Shorten URL' button and instantly receive your shortened link."
   },
-  // {
-  //   icon: <BarChart className="h-12 w-12" />,
-  //   title: "Track & Analyze",
-  //   description: "Monitor your link's performance with detailed analytics and insights."
-  // }
+  {
+    icon: <BarChart className="h-12 w-12" />,
+    title: "Track & Analyze",
+    description: "Sign in to see clicks, unique visitors, countries, referrers and devices for every link."
+  }
 ];
 
 export function HowItWorks() {

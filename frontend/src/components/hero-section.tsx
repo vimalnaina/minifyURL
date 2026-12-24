@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { UrlShortenerForm } from "@/components/url-shortener-form";
 
-export function HeroSection() {
+export function HeroSection({ isSignedIn = false }: { isSignedIn?: boolean }) {
   // Use state to store the background elements
   const [backgroundElements, setBackgroundElements] = useState<Array<{width: number, height: number, left: number, top: number}>>([]);
   
@@ -76,7 +76,7 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <UrlShortenerForm />
+            <UrlShortenerForm isSignedIn={isSignedIn} />
           </motion.div>
         </div>
         

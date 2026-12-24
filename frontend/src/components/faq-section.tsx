@@ -11,7 +11,19 @@ import {
 const faqs = [
   {
     question: "How long do shortened links last?",
-    answer: "Our shortened links never expire."
+    answer: "Our shortened links never expire. You can disable or delete your own links from the dashboard at any time."
+  },
+  {
+    question: "What analytics do you provide?",
+    answer: "Signed-in users get total and unique clicks per day, top countries and cities, referrers, devices, browsers and operating systems. Link-preview bots (Slack, WhatsApp, X…) are counted separately so they don't inflate your numbers."
+  },
+  {
+    question: "Do you store visitors' IP addresses?",
+    answer: "No. IPs are used only to compute a daily, salted hash for unique-visitor counts and for rate limiting; the raw address is never stored. Raw click events are deleted automatically after 90 days."
+  },
+  {
+    question: "Is there a limit?",
+    answer: "Anonymous visitors can create 10 links per day. Signed-in users can create up to 200 per day and choose custom aliases."
   },
   // {
   //   question: "Can I customize my shortened URLs?",

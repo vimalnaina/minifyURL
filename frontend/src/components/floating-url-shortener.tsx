@@ -1,105 +1,33 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link as LinkIcon, X } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useToast } from "@/hooks/use-toast";
-import axiosInstance from "@/lib/axios_instance";
-import useLocalStorage from "@/hooks/useLocalStorage";
-
-interface ShortenedURL {
-  _id: string;
-  short_url: string;
-  long_url: string;
-}
+import { useShorten } from "@/hooks/use-shorten";
 
 export function FloatingUrlShortener() {
   const [isVisible, setIsVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const [url, setUrl] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [listValue, setListValue] = useLocalStorage<ShortenedURL[]>("recentUrls", []);
-  const { toast } = useToast();
+  const { shorten, isLoading } = useShorten();
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Show the floating shortener after scrolling down a bit
-      if (window.scrollY > 600) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsVisible(window.scrollY > 600);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!url) {
-      toast({
-        title: "Please enter a URL",
-        description: "You need to provide a URL to shorten.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // Validate URL
-    try {
-      new URL(url);
-    } catch {
-      toast({
-        title: "Invalid URL",
-        description: "Please enter a valid URL including http:// or https://",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if(listValue.length > 5) {
-      toast({
-        title: "Url limit exceeded",
-        description: "Please sign up/login to generate unlimited short urls.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsLoading(true);
-    
-    const data = new FormData();
-    data.append("long_url", url);
-
-    axiosInstance
-      .post("/v1/shortUrl/create_short_url", data)
-      .then((response) => {
-        setUrl("");
-        const data = response.data;
-        setListValue([...listValue, data])
-        toast({
-          title: "URL shortened successfully!",
-          description: "Your shortened URL is ready to use.",
-        });
-      })
-      .catch(() => {
-        toast({
-          title: "Error shortening URL",
-          description: "Please try again later.",
-          variant: "destructive",
-        });
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
+    if (await shorten(url)) setUrl("");
   };
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {isVisible && !dismissed && (
         <motion.div
           className="fixed bottom-6 right-6 z-50"
           initial={{ opacity: 0, y: 50, scale: 0.9 }}
@@ -113,29 +41,28 @@ export function FloatingUrlShortener() {
                 <LinkIcon className="h-4 w-4 text-primary" />
                 <span className="font-medium">Quick Shortener</span>
               </div>
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="h-6 w-6" 
-                onClick={() => setIsVisible(false)}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-6 w-6"
+                aria-label="Close"
+                onClick={() => setDismissed(true)}
               >
                 <X className="h-4 w-4" />
               </Button>
             </div>
-            
+
             <form onSubmit={handleSubmit} className="space-y-2">
               <Input
                 type="text"
+                inputMode="url"
                 placeholder="Paste your URL here..."
+                aria-label="Long URL"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 className="text-sm"
               />
-              <Button 
-                type="submit" 
-                className="w-full text-sm"
-                disabled={isLoading}
-              >
+              <Button type="submit" className="w-full text-sm" disabled={isLoading}>
                 {isLoading ? "Shortening..." : "Shorten URL"}
               </Button>
             </form>
