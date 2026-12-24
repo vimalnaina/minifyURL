@@ -29,6 +29,7 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
+    --wash: 0.09;
   }
   .dark {
     --background: 0 0% 3.9%;
@@ -39,6 +40,7 @@
     --popover-foreground: 0 0% 98%;
     --primary: 239 84% 67%;
     --primary-foreground: 0 0% 100%;
+    --wash: 0.16;
     --secondary: 0 0% 14.9%;
     --secondary-foreground: 0 0% 98%;
     --muted: 0 0% 14.9%;
@@ -67,5 +69,15 @@
   }
   html {
     scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Soft brand tint fading down from the top, plus fine grain so it reads as
+     texture rather than a flat gradient (and doesn't band on large screens). */
+  .bg-wash {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(to bottom, hsl(var(--primary) / var(--wash)), hsl(var(--primary) / calc(var(--wash) * 0.35)) 45%, transparent);
   }
 }

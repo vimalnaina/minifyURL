@@ -12,7 +12,7 @@ export function AuthCard({
   footer?: React.ReactNode;
 }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-12">
+    <main className="bg-wash flex min-h-screen items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="rounded-2xl border bg-card p-8 shadow-sm">
           <div className="mb-6 space-y-2 text-center">
