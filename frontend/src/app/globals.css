@@ -69,14 +69,3 @@
     scroll-behavior: smooth;
   }
 }
-
-@layer utilities {
-  /* Faint grid behind the hero, fading out towards the edges. */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
-  }
-}

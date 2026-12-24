@@ -12,7 +12,7 @@ const COUNTRIES = [
 
 export function AnalyticsPreview() {
   return (
-    <div aria-hidden="true" className="relative rounded-2xl border bg-card/80 p-2 shadow-2xl shadow-primary/10 backdrop-blur">
+    <div aria-hidden="true" className="relative rounded-2xl border bg-card p-2 shadow-sm">
       {/* window chrome */}
       <div className="flex items-center gap-2 px-3 py-2">
         <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/25" />
