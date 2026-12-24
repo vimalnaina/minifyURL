@@ -1,42 +1,42 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+import logging
 
-from app.core.config import get_app_settings
-from app.api.routes.api import router as api_router
-from app.core.events import create_start_app_handler, create_stop_app_handler
-from mangum import Mangum  # Required for Lambda deployment
+from fastapi import APIRouter, FastAPI
+from mangum import Mangum
 
-def get_application() -> FastAPI:
-    settings = get_app_settings()
+from app.api.v1 import admin, auth, links, redirect
+from app.core.config import get_settings
 
-    settings.configure_logging()
 
-    application = FastAPI(root_path="/", **settings.fastapi_kwargs)
+def create_app() -> FastAPI:
+    settings = get_settings()
+    logging.basicConfig(level=settings.log_level, format="%(levelname)s %(name)s %(message)s")
 
-    application.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=False,
-        allow_methods=["*"],
-        allow_headers=["*"],
+    app = FastAPI(
+        title=settings.title,
+        debug=settings.is_dev,
+        # Interactive docs only in dev: in prod the API is private to the Next.js server.
+        docs_url="/docs" if settings.is_dev else None,
+        redoc_url=None,
+        openapi_url="/openapi.json" if settings.is_dev else None,
     )
+    # No CORS middleware on purpose: browsers never call this API (see core/security.py).
 
-    application.add_event_handler(
-        "startup",
-        create_start_app_handler(application, settings),
-    )
+    v1 = APIRouter(prefix="/v1")
+    v1.include_router(redirect.router)
+    v1.include_router(links.router)
+    v1.include_router(auth.router)
+    v1.include_router(admin.router)
+    app.include_router(v1)
 
-    application.add_event_handler(
-        "shutdown",
-        create_stop_app_handler(application),
-    )
+    @app.get("/health", tags=["meta"])
+    def health():
+        return {"status": "ok"}
 
-    application.include_router(api_router)
-
-    return application
+    return app
 
 
-app = get_application()
+app = create_app()
 
-# AWS Lambda handler
-handler = Mangum(app)
+# AWS Lambda entrypoint. lifespan="off": there is nothing to set up at startup.
+# The DynamoDB client is created lazily and reused across warm invocations.
+handler = Mangum(app, lifespan="off")

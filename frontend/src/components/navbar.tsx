@@ -6,9 +6,9 @@ import { motion } from "framer-motion";
 import { Link as LinkIcon, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./general/theme-toggle";
+import { UserMenu, type SessionUser } from "./user-menu";
 
-
-export function Navbar() {
+export function Navbar({ user }: { user?: SessionUser | null }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -57,13 +57,24 @@ export function Navbar() {
 
           <div className="hidden md:flex items-center space-x-4">
             <ThemeToggle />
-            <Button variant="outline">Log In</Button>
-            <Button>Sign Up</Button>
+            {user ? (
+              <>
+                <Button asChild variant="outline">
+                  <Link href="/dashboard">Dashboard</Link>
+                </Button>
+                <UserMenu user={user} />
+              </>
+            ) : (
+              <Button asChild>
+                <Link href="/login">Sign in</Link>
+              </Button>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex items-center space-x-4 md:hidden">
             <ThemeToggle />
+            {user && <UserMenu user={user} />}
             <Button
               variant="ghost"
               size="icon"
@@ -91,25 +102,11 @@ export function Navbar() {
         >
           <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
             <Link
-              href="#features"
-              className="py-2 text-foreground/80 hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Features
-            </Link>
-            <Link
               href="#how-it-works"
               className="py-2 text-foreground/80 hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               How It Works
-            </Link>
-            <Link
-              href="#pricing"
-              className="py-2 text-foreground/80 hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Pricing
             </Link>
             <Link
               href="#faq"
@@ -119,8 +116,15 @@ export function Navbar() {
               FAQ
             </Link>
             <div className="flex flex-col space-y-2 pt-2 border-t">
-              <Button variant="outline" className="w-full">Log In</Button>
-              <Button className="w-full">Sign Up</Button>
+              {user ? (
+                <Button asChild variant="outline" className="w-full">
+                  <Link href="/dashboard">Dashboard</Link>
+                </Button>
+              ) : (
+                <Button asChild className="w-full">
+                  <Link href="/login">Sign in</Link>
+                </Button>
+              )}
             </div>
           </div>
         </motion.div>
