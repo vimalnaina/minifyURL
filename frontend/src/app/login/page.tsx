@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Link as LinkIcon } from "lucide-react";
 
 import { signInAction } from "@/app/actions";
 import { auth, enabledProviders } from "@/auth";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { safeCallbackPath } from "@/lib/short-url";
 
@@ -28,13 +27,11 @@ export default async function LoginPage({
   if (session?.user) redirect(callbackUrl);
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-sm space-y-6 rounded-xl border bg-card p-8 shadow-sm">
+    <main className="relative min-h-screen flex items-center justify-center px-4">
+      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
+      <div className="w-full max-w-sm space-y-6 rounded-2xl border bg-card p-8 shadow-xl shadow-primary/5">
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <LinkIcon className="h-6 w-6 text-primary" />
-            <span className="font-bold text-xl">MinifyURL</span>
-          </Link>
+          <Logo className="justify-center" />
           <h1 className="text-lg font-semibold">Sign in to track your links</h1>
           <p className="text-sm text-muted-foreground">See clicks, countries, referrers and devices for every link you create.</p>
         </div>

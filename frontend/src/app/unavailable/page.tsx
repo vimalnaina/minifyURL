@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Link unavailable · MinifyURL", robots: { index: false } };
@@ -17,7 +18,8 @@ export default async function UnavailablePage({ searchParams }: { searchParams: 
   return (
     <main className="min-h-screen flex items-center justify-center px-4">
       <div className="max-w-md text-center space-y-4">
-        <h1 className="text-3xl font-bold">{msg.title}</h1>
+        <Logo className="mb-6" />
+        <h1 className="text-3xl font-semibold tracking-tight">{msg.title}</h1>
         <p className="text-muted-foreground">{msg.body}</p>
         <Button asChild>
           <Link href="/">Shorten your own link</Link>

@@ -1,111 +1,36 @@
-"use client";
+import { AtSign, BarChart3, Bot, Gauge, ShieldCheck, Zap } from "lucide-react";
 
-import { motion } from "framer-motion";
-import { 
-  BarChart3, 
-  Globe, 
-  Shield, 
-  Zap, 
-  Smartphone, 
-  Layers 
-} from "lucide-react";
+import { SectionHeading } from "@/components/section-heading";
 
-const features = [
-  {
-    icon: <BarChart3 className="h-10 w-10" />,
-    title: "Advanced Analytics",
-    description: "Track clicks, geographic data, referrers, and more with our comprehensive analytics dashboard."
-  },
-  {
-    icon: <Globe className="h-10 w-10" />,
-    title: "Custom Domains",
-    description: "Use your own branded domain for shortened links to increase trust and recognition."
-  },
-  {
-    icon: <Shield className="h-10 w-10" />,
-    title: "Secure Links",
-    description: "All links are protected with HTTPS and scanned for malware to ensure safety."
-  },
-  {
-    icon: <Zap className="h-10 w-10" />,
-    title: "Lightning Fast",
-    description: "Our global CDN ensures your shortened links load quickly from anywhere in the world."
-  },
-  {
-    icon: <Smartphone className="h-10 w-10" />,
-    title: "Mobile Optimized",
-    description: "Create and manage your links on any device with our responsive design."
-  },
-  {
-    icon: <Layers className="h-10 w-10" />,
-    title: "Bulk Shortening",
-    description: "Shorten multiple URLs at once with our bulk processing tool."
-  }
+const FEATURES = [
+  { icon: Zap, title: "Instant short links", body: "Paste a URL and get a 7-character link immediately, no account needed." },
+  { icon: BarChart3, title: "Click analytics", body: "Clicks and unique visitors per day, with countries, referrers, devices and browsers." },
+  { icon: AtSign, title: "Custom aliases", body: "Signed-in users can pick a memorable alias like /launch-day." },
+  { icon: Bot, title: "Bot filtering", body: "Link previews from Slack, WhatsApp and X are counted separately from real clicks." },
+  { icon: ShieldCheck, title: "Privacy-friendly", body: "IP addresses are never stored. Raw click events expire after 90 days." },
+  { icon: Gauge, title: "Fast redirects", body: "Link lookups are cached, and clicks are recorded after the redirect, so visitors never wait." },
 ];
 
 export function FeaturesSection() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 }
-    }
-  };
-
   return (
-    <section id="features" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.h2 
-            className="text-3xl md:text-4xl font-bold mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            Powerful Features for Modern Link Management
-          </motion.h2>
-          <motion.p 
-            className="text-xl text-muted-foreground"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            Everything you need to create, manage, and analyze your shortened URLs
-          </motion.p>
-        </div>
-
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {features.map((feature, index) => (
-            <motion.div 
-              key={index}
-              className="bg-card border rounded-xl p-6 hover:shadow-md transition-shadow"
-              variants={itemVariants}
-            >
-              <div className="text-primary mb-4">{feature.icon}</div>
-              <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-              <p className="text-muted-foreground">{feature.description}</p>
-            </motion.div>
+    <section id="features" className="scroll-mt-20 py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeading
+          eyebrow="Features"
+          title="Everything a short link needs"
+          description="A small, focused tool: create a link, share it, and see how it performs."
+        />
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map(({ icon: Icon, title, body }) => (
+            <div key={title} className="bg-card p-6 sm:p-8">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
